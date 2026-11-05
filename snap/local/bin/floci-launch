@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+umask 077
+
+export FLOCI_STORAGE_PERSISTENT_PATH="${FLOCI_STORAGE_PERSISTENT_PATH:-$SNAP_USER_COMMON/data}"
+export FLOCI_INIT_HOOKS_DIR="${FLOCI_INIT_HOOKS_DIR:-$SNAP_USER_COMMON/init}"
+export FLOCI_SERVICES_UI_BIND_ADDRESS="${FLOCI_SERVICES_UI_BIND_ADDRESS:-127.0.0.1}"
+
+mkdir -p "$FLOCI_STORAGE_PERSISTENT_PATH" "$FLOCI_INIT_HOOKS_DIR"
+for java_home in "$SNAP"/usr/lib/jvm/java-25-openjdk-*; do
+  export JAVA_HOME="$java_home"
+done
+
+exec "$JAVA_HOME/bin/java" --enable-native-access=ALL-UNNAMED \
+  -Duser.home="$HOME" "$@" -jar "$SNAP/lib/floci/quarkus-run.jar"

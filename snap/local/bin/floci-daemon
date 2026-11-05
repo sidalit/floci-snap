@@ -1,0 +1,22 @@
+#!/bin/sh
+set -eu
+umask 077
+
+export HOME="$SNAP_COMMON/home"
+export FLOCI_STORAGE_PERSISTENT_PATH="$SNAP_COMMON/data"
+export FLOCI_INIT_HOOKS_DIR="$SNAP_COMMON/init"
+QUARKUS_HTTP_HOST="$(snapctl get addr)"
+FLOCI_PORT="$(snapctl get port)"
+FLOCI_STORAGE_MODE="$(snapctl get storage-mode)"
+FLOCI_DEFAULT_REGION="$(snapctl get region)"
+FLOCI_BASE_URL="$(snapctl get base-url)"
+FLOCI_SECURITY_ALLOW_UNSAFE_NETWORK_EXPOSURE="$(snapctl get allow-unsafe-network-exposure)"
+export QUARKUS_HTTP_HOST FLOCI_PORT FLOCI_STORAGE_MODE FLOCI_DEFAULT_REGION
+export FLOCI_BASE_URL FLOCI_SECURITY_ALLOW_UNSAFE_NETWORK_EXPOSURE
+export FLOCI_SERVICES_UI_BIND_ADDRESS="$QUARKUS_HTTP_HOST"
+[ -n "$FLOCI_BASE_URL" ] || export FLOCI_BASE_URL="http://localhost:$FLOCI_PORT"
+
+mkdir -p "$HOME" "$SNAP_COMMON/config"
+touch "$SNAP_COMMON/config/application.properties"
+cd "$SNAP_COMMON"
+exec "$SNAP/bin/floci-launch" "$@"
