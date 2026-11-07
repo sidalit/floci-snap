@@ -67,9 +67,9 @@ parts:
       - curl
       - openjdk-25-jdk-headless
       - unzip
-    stage-packages:
-      - openjdk-25-jre-headless
-      - ca-certificates
+    build-attributes: [enable-patchelf]
+    stage-slices:
+      - openjdk-25-jre-headless_standard
     override-build: |
       export JAVA_HOME="/usr/lib/jvm/java-25-openjdk-${CRAFT_ARCH_BUILD_FOR}"
       export PATH="$JAVA_HOME/bin:$PATH"
