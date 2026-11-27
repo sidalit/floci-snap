@@ -11,7 +11,10 @@ description: |
 
   The service starts on localhost and persists its state across restarts.
   Docker-backed services, including Lambda and the web console, require
-  a separately installed Docker Engine and a manual interface connection.
+  a separately installed Docker Engine. For these features, connect:
+
+     sudo snap connect floci:docker
+
   This is a development emulator; its APIs are not an authenticated service.
 license: MIT
 grade: stable
