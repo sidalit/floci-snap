@@ -95,4 +95,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging: [MIT](LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/floci-snap/blob/main/LICENSE).
