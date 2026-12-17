@@ -67,7 +67,7 @@ sudo snap set floci addr=0.0.0.0 allow-unsafe-network-exposure=true \
   base-url=http://192.168.1.10:4566
 ```
 
-State lives in `/var/snap/floci/common/data`. Docker-backed databases use Docker named volumes, which need separate backups. Additional [upstream configuration](https://floci.io/floci/configuration/) goes in `/var/snap/floci/common/config/application.properties`; restart the daemon after editing. The options above take precedence over that file. Shell init hooks go under `/var/snap/floci/common/init/{boot,start,ready,stop,shutdown}.d` and can use tools available inside the snap.
+State lives in `/var/snap/floci/common/data`. Docker-backed databases use Docker named volumes, which need separate backups. Additional [upstream configuration](https://floci.io/floci/configuration/advanced/application-yml/) goes in `/var/snap/floci/common/config/application.properties`; restart the daemon after editing. The options above take precedence over that file. Shell init hooks go under `/var/snap/floci/common/init/{boot,start,ready,stop,shutdown}.d` and can use tools available inside the snap.
 
 Run an independent foreground instance with upstream environment variables and JVM properties, for example `FLOCI_PORT=4567 FLOCI_BASE_URL=http://localhost:4567 floci`. Its state uses `~/snap/floci/common/data`; upstream's foreground default is memory storage, so set `FLOCI_STORAGE_MODE=persistent` to retain it. For user-selected files on external storage, connect `floci:removable-media`.
 
