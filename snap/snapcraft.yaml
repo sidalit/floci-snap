@@ -1,6 +1,6 @@
 name: floci
 base: core26
-version: '2.4.0'
+version: '2.7.0'
 title: Floci
 icon: snap/gui/floci.png
 summary: A local AWS emulator for development and testing
