@@ -5,17 +5,39 @@ title: Floci
 icon: snap/gui/floci.png
 summary: A local AWS emulator for development and testing
 description: |
-  Floci provides AWS-compatible APIs for local development, testing and CI,
-  including S3, DynamoDB, SQS, SNS, IAM, STS and CloudWatch. Point your AWS
-  CLI, SDK or infrastructure tools at http://127.0.0.1:4566.
+  Floci emulates AWS on your computer for development, testing and CI. It
+  covers S3, DynamoDB, SQS, SNS, IAM, STS, CloudWatch and more, and needs no
+  AWS account.
 
-  The service starts on localhost and persists its state across restarts.
-  Docker-backed services, including Lambda and the web console, require
-  a separately installed Docker Engine. For these features, connect:
+  **Requirements**
+
+  Lambda, RDS, ElastiCache and the web console need Docker Engine, installed
+  separately. S3, DynamoDB and SQS work without it.
+
+  **Getting started**
+
+  The service starts after installation on `http://127.0.0.1:4566`. Point your
+  AWS CLI or SDK at it:
+
+     export AWS_ENDPOINT_URL=http://127.0.0.1:4566
+     export AWS_DEFAULT_REGION=us-east-1
+     export AWS_ACCESS_KEY_ID=test
+     export AWS_SECRET_ACCESS_KEY=test
+     aws s3 mb s3://my-bucket
+
+  **Settings**
+
+     sudo snap set floci port=4567
+
+  Data is kept in /var/snap/floci/common/data.
+
+  **Access**
+
+  The APIs have no login and are reachable from this machine only. To use the
+  services that need Docker, run:
 
      sudo snap connect floci:docker
-
-  This is a development emulator; its APIs are not an authenticated service.
+     sudo snap restart floci.daemon
 license: MIT
 grade: stable
 confinement: strict
